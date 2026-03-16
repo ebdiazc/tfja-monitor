@@ -773,12 +773,26 @@ function getBase() {
   return (config.apiUrl || '').trim().replace(/\/$/, '');
 }
 
-async function apiFetch(path, opts) {
+async function apiFetch(path, opts, intentos = 3) {
   const base = getBase();
   if (!base) throw new Error('Sin servidor configurado');
-  const res = await fetch(base + path, opts);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+
+  for (let i = 0; i < intentos; i++) {
+    try {
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 60000);
+      const res = await fetch(base + path, { ...opts, signal: controller.signal });
+      clearTimeout(tid);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    } catch (e) {
+      const esUltimo = i === intentos - 1;
+      if (esUltimo) throw e;
+      const el = document.getElementById('ovExp');
+      if (el) el.textContent = `Servidor despertando... intento ${i+2}/${intentos}`;
+      await new Promise(r => setTimeout(r, 4000));
+    }
+  }
 }
 
 // ── GUARDADO ──────────────────────────────────
@@ -1064,3 +1078,4 @@ function toast(msg) {
 
 </body>
 </html>
+
