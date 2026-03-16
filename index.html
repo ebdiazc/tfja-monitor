@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TFJA Monitor · Boletín Jurisdiccional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════════════ */
+:root {
+  --ink:      #1a1a2e;
+  --ink2:     #2d2d4e;
+  --paper:    #f5f0e8;
+  --paper2:   #ede8df;
+  --gold:     #b8860b;
+  --gold2:    #d4a017;
+  --gold-lt:  #f0d080;
+  --green:    #1a6b3c;
+  --green-lt: #d4edda;
+  --red:      #8b1a1a;
+  --red-lt:   #f8d7da;
+  --gray:     #6b7280;
+  --rule:     rgba(184,134,11,0.25);
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --mono:  'JetBrains Mono', monospace;
+  --sans:  'Lato', sans-serif;
+
+  --shadow-card: 0 2px 12px rgba(26,26,46,0.08), 0 1px 3px rgba(26,26,46,0.05);
+  --shadow-hover: 0 8px 24px rgba(26,26,46,0.12), 0 2px 6px rgba(26,26,46,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Subtle linen texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' x='0' y='0' fill='rgba(0,0,0,0.015)'/%3E%3Crect width='1' height='1' x='2' y='2' fill='rgba(0,0,0,0.015)'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+.container { max-width: 1020px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+/* ══════════════════════════════════════════
+   HEADER — Masthead newspaper style
+══════════════════════════════════════════ */
+header {
+  padding: 36px 0 0;
+  margin-bottom: 32px;
+}
+
+.masthead {
+  text-align: center;
+  border-bottom: 3px double var(--gold);
+  padding-bottom: 20px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.masthead::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin-bottom: 20px;
+}
+
+.masthead h1 {
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.masthead h1 span { color: var(--gold); }
+
+.masthead-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+}
+
+.header-meta .fecha-consulta {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  background: var(--ink);
+  padding: 4px 12px;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+}
+
+.header-meta .status-dot {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+}
+
+/* ══════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════ */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 740px) {
+  .layout { grid-template-columns: 1fr; }
+  .masthead h1 { font-size: 2rem; }
+}
+
+/* ══════════════════════════════════════════
+   CARDS
+══════════════════════════════════════════ */
+.card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.card-head {
+  background: var(--ink);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-head-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  font-family: var(--sans);
+}
+
+.card-body { padding: 20px; }
+
+/* ══════════════════════════════════════════
+   FORM ELEMENTS
+══════════════════════════════════════════ */
+.field-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+textarea, input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+textarea:focus, input[type="text"]:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+}
+
+textarea { min-height: 110px; }
+
+.hint {
+  font-size: 0.71rem;
+  color: var(--gray);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.hint code {
+  font-family: var(--mono);
+  background: var(--paper2);
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  color: var(--gold);
+}
+
+/* ══════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s;
+  font-family: var(--sans);
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--gold2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(184,134,11,0.3);
+}
+
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--gray);
+  font-size: 0.68rem;
+  padding: 5px 10px;
+}
+
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  font-size: 0.65rem;
+  padding: 4px 9px;
+}
+
+.btn-ghost:hover { background: rgba(255,255,255,0.2); color: #fff; }
+
+.btn-full { width: 100%; margin-top: 8px; }
+
+/* ══════════════════════════════════════════
+   SAVED LIST
+══════════════════════════════════════════ */
+.saved-list {
+  display: flex; flex-direction: column; gap: 5px;
+  max-height: 240px; overflow-y: auto;
+  padding-right: 2px;
+}
+
+.saved-list::-webkit-scrollbar { width: 4px; }
+.saved-list::-webkit-scrollbar-track { background: transparent; }
+.saved-list::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+
+.saved-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 11px;
+  border: 1px solid var(--paper2);
+  border-radius: 3px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink2);
+}
+
+.saved-item:hover { border-color: var(--gold); }
+
+.saved-item.selected {
+  border-color: var(--gold);
+  background: #fffbf0;
+}
+
+.chk {
+  width: 15px; height: 15px; flex-shrink: 0;
+  border: 1.5px solid #ccc; border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+  transition: all 0.15s;
+}
+
+.saved-item.selected .chk {
+  background: var(--gold); border-color: var(--gold); color: #fff;
+}
+
+.saved-item-num { flex: 1; }
+
+.saved-item-del {
+  color: #ccc; font-size: 15px; line-height: 1;
+  transition: color 0.15s; flex-shrink: 0;
+}
+
+.saved-item:hover .saved-item-del { color: var(--red); }
+
+.empty-saved {
+  text-align: center; color: var(--gray); font-size: 0.75rem;
+  font-style: italic; padding: 16px 0;
+}
+
+/* ══════════════════════════════════════════
+   RESULTS
+══════════════════════════════════════════ */
+.results-panel { display: flex; flex-direction: column; gap: 18px; }
+
+/* Stats */
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+
+.stat {
+  background: #fff; border: 1px solid var(--rule);
+  border-radius: 4px; padding: 14px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-n {
+  font-family: var(--serif); font-size: 2.4rem;
+  line-height: 1; margin-bottom: 4px;
+}
+
+.stat-lbl {
+  font-size: 0.67rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+}
+
+.stat-actualizados .stat-n { color: var(--green); }
+.stat-sin-cambios .stat-n { color: var(--gray); }
+.stat-total .stat-n { color: var(--gold); }
+
+/* Export bar */
+.export-bar {
+  display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+}
+
+/* Result card */
+.result-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  animation: slideIn 0.25s ease forwards;
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-card:nth-child(1) { animation-delay: 0.05s; }
+.result-card:nth-child(2) { animation-delay: 0.10s; }
+.result-card:nth-child(3) { animation-delay: 0.15s; }
+.result-card:nth-child(4) { animation-delay: 0.20s; }
+.result-card:nth-child(n+5) { animation-delay: 0.25s; }
+
+.result-card.actualizado {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px rgba(26,107,60,0.15), var(--shadow-card);
+}
+
+.result-card.con-error { border-color: rgba(139,26,26,0.3); }
+
+.rc-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--paper2);
+}
+
+.result-card.actualizado .rc-head {
+  background: var(--green-lt);
+  border-bottom-color: rgba(26,107,60,0.15);
+}
+
+.rc-num {
+  font-family: var(--mono); font-size: 0.88rem;
+  font-weight: 500; color: var(--ink);
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 11px; border-radius: 20px;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+.badge-green { background: var(--green-lt); color: var(--green); border: 1px solid rgba(26,107,60,0.25); }
+.badge-gray  { background: var(--paper2); color: var(--gray); border: 1px solid var(--rule); }
+.badge-red   { background: var(--red-lt); color: var(--red); border: 1px solid rgba(139,26,26,0.25); }
+
+.rc-body { padding: 14px 18px; }
+
+/* Tabla acuerdos */
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+
+.tbl th {
+  text-align: left; padding: 0 10px 8px 0;
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gray); font-weight: 700;
+  border-bottom: 1.5px solid var(--paper2);
+}
+
+.tbl td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--paper2);
+  vertical-align: top;
+}
+
+.tbl tr:last-child td { border-bottom: none; }
+
+.fecha-hoy { font-family: var(--mono); color: var(--green); font-weight: 500; }
+.fecha-normal { font-family: var(--mono); color: var(--gray); }
+
+.desc-text { color: var(--ink2); line-height: 1.4; max-width: 380px; }
+
+.no-datos { color: var(--gray); font-style: italic; font-size: 0.8rem; padding: 4px 0; }
+.err-msg { color: var(--red); font-size: 0.78rem; padding: 4px 0; display: flex; gap: 8px; }
+
+/* ══════════════════════════════════════════
+   EMPTY STATE
+══════════════════════════════════════════ */
+.empty-state {
+  background: #fff; border: 1px dashed var(--rule);
+  border-radius: 4px; padding: 64px 40px;
+  text-align: center; color: var(--gray);
+}
+
+.empty-icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.35; }
+
+.empty-state h3 {
+  font-family: var(--serif); font-size: 1.3rem;
+  color: var(--ink); margin-bottom: 8px; opacity: 0.5;
+}
+
+.empty-state p { font-size: 0.83rem; line-height: 1.6; }
+
+/* ══════════════════════════════════════════
+   LOADING OVERLAY
+══════════════════════════════════════════ */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 18px;
+}
+
+.overlay.show { display: flex; }
+
+.spinner {
+  width: 40px; height: 40px;
+  border: 2px solid var(--paper2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ov-title {
+  font-family: var(--serif); font-size: 1.2rem; color: var(--ink);
+}
+
+.ov-sub {
+  font-family: var(--mono); font-size: 0.76rem;
+  color: var(--gray); text-align: center; max-width: 280px;
+}
+
+.ov-exp {
+  font-family: var(--mono); font-size: 0.78rem;
+  color: var(--gold); background: var(--ink);
+  padding: 6px 16px; border-radius: 3px;
+}
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: var(--gold-lt);
+  padding: 10px 22px; border-radius: 3px;
+  font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.05em; z-index: 300;
+  opacity: 0; transition: all 0.25s;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ══════════════════════════════════════════
+   CONFIG MODAL
+══════════════════════════════════════════ */
+.modal-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(26,26,46,0.6); z-index: 150;
+  align-items: center; justify-content: center;
+}
+
+.modal-backdrop.show { display: flex; }
+
+.modal {
+  background: #fff; border-radius: 6px;
+  padding: 28px; max-width: 480px; width: 90%;
+  box-shadow: 0 20px 60px rgba(26,26,46,0.25);
+}
+
+.modal h3 {
+  font-family: var(--serif); font-size: 1.3rem;
+  margin-bottom: 16px; color: var(--ink);
+}
+
+.modal label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); display: block; margin-bottom: 6px; }
+
+.modal input[type="text"] { background: var(--paper); margin-bottom: 8px; }
+
+.modal-hint { font-size: 0.72rem; color: var(--gray); line-height: 1.5; margin-bottom: 16px; }
+
+.modal-hint a { color: var(--gold); }
+
+.modal-btns { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer {
+  margin-top: 60px; padding: 20px 0;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  font-size: 0.7rem; color: var(--gray);
+  letter-spacing: 0.05em;
+  position: relative; z-index: 1;
+}
+
+.divider { margin: 20px 0; border: none; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+
+<!-- ── OVERLAY CARGA ── -->
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <div class="ov-title">Consultando el Boletín TFJA</div>
+  <div class="ov-sub">El sistema accede al portal del Tribunal por cada expediente. Esto toma unos segundos.</div>
+  <div class="ov-exp" id="ovExp">Iniciando...</div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── MODAL CONFIGURACIÓN ── -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="cerrarModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3>Configuración del servidor</h3>
+    <label>URL del backend (Railway)</label>
+    <input type="text" id="inputApiUrl"
+      placeholder="https://tfja-monitor-production.up.railway.app">
+    <div class="modal-hint">
+      Pega aquí la URL de tu backend desplegado en Railway.<br>
+      Si aún no lo has desplegado, sigue la guía en el <code>README.md</code>.<br>
+      <a href="https://railway.app" target="_blank">→ railway.app</a>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-outline" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn btn-primary" style="width:auto;margin:0" onclick="guardarConfig()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="masthead">
+      <h1>TFJA <span>Monitor</span></h1>
+      <div class="masthead-sub">Seguimiento · Boletín Jurisdiccional · Tribunal Federal de Justicia Administrativa</div>
+    </div>
+    <div class="header-meta">
+      <div class="status-dot">
+        <div class="dot"></div>
+        <span>Sistema activo</span>
+      </div>
+      <div>
+        Buscando acuerdos del día:&nbsp;
+        <span class="fecha-consulta" id="fechaHoy">—</span>
+      </div>
+      <button class="btn btn-outline" onclick="abrirModal()" style="font-size:0.65rem; padding:4px 10px;">
+        ⚙ Configurar servidor
+      </button>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- COLUMNA IZQUIERDA -->
+    <div style="display:flex; flex-direction:column; gap:18px;">
+
+      <!-- BÚSQUEDA -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-head-title">Nueva consulta</span>
+        </div>
+        <div class="card-body">
+          <label class="field-label">Números de expediente</label>
+          <textarea id="inputExp"
+            placeholder="15426/25-17-01-3&#10;8832/24-11-02-1&#10;4521/23-15-01-7"></textarea>
+          <div class="hint">
+            Separa con punto y coma <code>;</code> o una por línea.<br>
+            Formato: <code>15426/25-17-01-3</code>
+          </div>
+          <button class="btn btn-primary" id="btnBuscar" onclick="buscar()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Consultar en el TFJA
+          </button>
+          <button class="btn btn-outline btn-full" onclick="guardarExpedientes()">
+            + Agregar a seguimiento
+          </button>
+        </div>
+      </div>
+
+      <!-- SEGUIMIENTO -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-head-title">Lista de seguimiento</span>
+          <div style="display:flex;gap:5px;">
+            <button class="btn btn-ghost" onclick="toggleAll()">Todos</button>
+            <button class="btn btn-ghost" onclick="limpiarLista()">✕</button>
+          </div>
+        </div>
+        <div class="card-body" style="padding:14px 16px;">
+          <div class="saved-list" id="savedList">
+            <div class="empty-saved">Sin expedientes guardados</div>
+          </div>
+          <hr class="divider" style="margin:12px 0;">
+          <button class="btn btn-outline btn-full" id="btnBuscarGuardados"
+            onclick="buscarGuardados()" style="display:none;">
+            Consultar seleccionados
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /col izq -->
+
+    <!-- COLUMNA DERECHA -->
+    <div class="results-panel" id="resultsPanel">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">⚖️</div>
+        <h3>Sin resultados aún</h3>
+        <p>Ingresa los números de expediente<br>y presiona "Consultar en el TFJA".</p>
+      </div>
+    </div>
+
+  </div><!-- /layout -->
+
+  <footer>
+    TFJA Monitor · Uso interno del despacho · Los datos se consultan en tiempo real desde tfja.gob.mx
+  </footer>
+
+</div><!-- /container -->
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ── CONSTANTES ────────────────────────────────
+const STORAGE_KEY  = 'tfja_v2_expedientes';
+const CONFIG_KEY   = 'tfja_v2_config';
+
+// ── ESTADO ────────────────────────────────────
+let guardados  = JSON.parse(localStorage.getItem(STORAGE_KEY)  || '[]');
+let config     = JSON.parse(localStorage.getItem(CONFIG_KEY)   || '{}');
+let seleccionados = new Set();
+let ultimosResultados = null;
+
+// ── INICIALIZAR ───────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  cargarFecha();
+  renderLista();
+  if (!config.apiUrl) {
+    // Primer uso: mostrar modal de config
+    setTimeout(abrirModal, 800);
+  }
+});
+
+async function cargarFecha() {
+  const hoy = new Date();
+  const dd = String(hoy.getDate()).padStart(2,'0');
+  const mm = String(hoy.getMonth()+1).padStart(2,'0');
+  const yyyy = hoy.getFullYear();
+  document.getElementById('fechaHoy').textContent = `${dd}-${mm}-${yyyy}`;
+
+  // Intentar obtener del servidor
+  try {
+    const r = await apiFetch('/api/fecha-hoy');
+    if (r?.fecha) document.getElementById('fechaHoy').textContent = r.fecha;
+  } catch {}
+}
+
+// ── CONFIG / MODAL ────────────────────────────
+function abrirModal() {
+  document.getElementById('inputApiUrl').value = config.apiUrl || '';
+  document.getElementById('modalBackdrop').classList.add('show');
+}
+
+function cerrarModal(e) {
+  if (!e || e.target === document.getElementById('modalBackdrop'))
+    document.getElementById('modalBackdrop').classList.remove('show');
+}
+
+function guardarConfig() {
+  const url = document.getElementById('inputApiUrl').value.trim().replace(/\/$/, '');
+  if (!url) { toast('Ingresa la URL del servidor'); return; }
+  config.apiUrl = url;
+  localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+  document.getElementById('modalBackdrop').classList.remove('show');
+  toast('✓ Servidor configurado');
+}
+
+// ── API ───────────────────────────────────────
+function getBase() {
+  return (config.apiUrl || '').trim().replace(/\/$/, '');
+}
+
+async function apiFetch(path, opts) {
+  const base = getBase();
+  if (!base) throw new Error('Sin servidor configurado');
+  const res = await fetch(base + path, opts);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+// ── GUARDADO ──────────────────────────────────
+function guardarExpedientes() {
+  const raw = document.getElementById('inputExp').value;
+  const lista = parseExps(raw);
+  if (!lista.length) { toast('Escribe al menos un expediente'); return; }
+  let nuevos = 0;
+  lista.forEach(e => { if (!guardados.includes(e)) { guardados.push(e); nuevos++; } });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(guardados));
+  renderLista();
+  toast(nuevos ? `✓ ${nuevos} expediente(s) agregados` : 'Ya están en la lista');
+}
+
+function renderLista() {
+  const el = document.getElementById('savedList');
+  const btn = document.getElementById('btnBuscarGuardados');
+
+  if (!guardados.length) {
+    el.innerHTML = '<div class="empty-saved">Sin expedientes guardados</div>';
+    btn.style.display = 'none';
+    return;
+  }
+
+  el.innerHTML = guardados.map(exp => `
+    <div class="saved-item ${seleccionados.has(exp)?'selected':''}" onclick="toggleSel('${exp}')">
+      <div class="chk">${seleccionados.has(exp)?'✓':''}</div>
+      <span class="saved-item-num">${exp}</span>
+      <span class="saved-item-del" onclick="event.stopPropagation();eliminar('${exp}')">×</span>
+    </div>`).join('');
+
+  const n = seleccionados.size;
+  btn.style.display = 'block';
+  btn.textContent = n
+    ? `Consultar ${n} seleccionado(s)`
+    : `Consultar todos (${guardados.length})`;
+}
+
+function toggleSel(exp) {
+  seleccionados.has(exp) ? seleccionados.delete(exp) : seleccionados.add(exp);
+  renderLista();
+}
+
+function toggleAll() {
+  if (seleccionados.size === guardados.length) seleccionados.clear();
+  else guardados.forEach(e => seleccionados.add(e));
+  renderLista();
+}
+
+function eliminar(exp) {
+  guardados = guardados.filter(e => e !== exp);
+  seleccionados.delete(exp);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(guardados));
+  renderLista();
+}
+
+function limpiarLista() {
+  if (!guardados.length) return;
+  if (!confirm('¿Eliminar todos los expedientes guardados?')) return;
+  guardados = []; seleccionados.clear();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+  renderLista();
+}
+
+function buscarGuardados() {
+  const lista = seleccionados.size ? [...seleccionados] : guardados;
+  document.getElementById('inputExp').value = lista.join('; ');
+  buscar();
+}
+
+// ── BÚSQUEDA ──────────────────────────────────
+function parseExps(raw) {
+  return raw.split(/[;\n,]/).map(e => e.trim()).filter(Boolean);
+}
+
+async function buscar() {
+  if (!getBase()) { abrirModal(); return; }
+
+  const raw = document.getElementById('inputExp').value.trim();
+  if (!raw) { toast('Escribe al menos un expediente'); return; }
+
+  const fecha = document.getElementById('fechaHoy').textContent;
+  const lista = parseExps(raw);
+
+  // Mostrar loading
+  const ov = document.getElementById('overlay');
+  ov.classList.add('show');
+  document.getElementById('ovExp').textContent = `${lista.length} expediente(s) en cola...`;
+  document.getElementById('btnBuscar').disabled = true;
+
+  try {
+    const data = await apiFetch('/api/buscar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ expedientes: raw, fecha })
+    });
+
+    ultimosResultados = data;
+    renderResultados(data);
+
+  } catch (err) {
+    toast('Error: ' + (err.message.includes('configurado') ? 'Configura el servidor primero' : 'No se pudo conectar al servidor'));
+    if (err.message.includes('configurado')) abrirModal();
+  } finally {
+    ov.classList.remove('show');
+    document.getElementById('btnBuscar').disabled = false;
+  }
+}
+
+// ── RENDER RESULTADOS ────────────────────────
+function renderResultados(data) {
+  const panel = document.getElementById('resultsPanel');
+  const hoy   = document.getElementById('fechaHoy').textContent;
+
+  const conAct = data.resultados.filter(r => r.tiene_actualizacion_hoy).length;
+  const sinCam = data.resultados.filter(r => !r.tiene_actualizacion_hoy && !r.error).length;
+  const conErr = data.resultados.filter(r => !!r.error).length;
+
+  panel.innerHTML = `
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat stat-actualizados">
+        <div class="stat-n">${conAct}</div>
+        <div class="stat-lbl">Actualizados hoy</div>
+      </div>
+      <div class="stat stat-sin-cambios">
+        <div class="stat-n">${sinCam}</div>
+        <div class="stat-lbl">Sin cambios hoy</div>
+      </div>
+      <div class="stat stat-total">
+        <div class="stat-n">${data.total}</div>
+        <div class="stat-lbl">Total consultados</div>
+      </div>
+    </div>
+
+    <!-- Export -->
+    <div class="export-bar">
+      <button class="btn btn-outline" onclick="exportCSV()">↓ Exportar CSV</button>
+      <button class="btn btn-outline" onclick="exportHTML()">↓ Exportar Reporte HTML</button>
+    </div>
+  `;
+
+  // Ordenar: primero actualizados
+  const ordenados = [...data.resultados].sort((a,b) =>
+    (b.tiene_actualizacion_hoy ? 1 : 0) - (a.tiene_actualizacion_hoy ? 1 : 0)
+  );
+
+  ordenados.forEach((r, i) => {
+    const card = document.createElement('div');
+    card.className = `result-card ${r.tiene_actualizacion_hoy?'actualizado':''} ${r.error?'con-error':''}`;
+    card.style.animationDelay = `${i * 0.07}s`;
+
+    const badge = r.error
+      ? `<span class="badge badge-red">⚠ Error</span>`
+      : r.tiene_actualizacion_hoy
+        ? `<span class="badge badge-green">● Acuerdo publicado hoy</span>`
+        : `<span class="badge badge-gray">Sin acuerdo hoy</span>`;
+
+    let body;
+    if (r.error) {
+      body = `<div class="err-msg">⚠ ${r.error}</div>`;
+    } else if (!r.acuerdos?.length) {
+      body = `<div class="no-datos">No se encontraron acuerdos publicados para este expediente.</div>`;
+    } else {
+      const rows = r.acuerdos.map(a => `
+        <tr>
+          <td><span class="${a.es_hoy ? 'fecha-hoy' : 'fecha-normal'}">${a.fecha}</span></td>
+          <td><div class="desc-text">${a.descripcion || '—'}</div></td>
+        </tr>`).join('');
+
+      body = `
+        <table class="tbl">
+          <thead><tr>
+            <th style="min-width:110px">Fecha publicación</th>
+            <th>Descripción del acuerdo</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    card.innerHTML = `
+      <div class="rc-head">
+        <span class="rc-num">${r.expediente}</span>
+        ${badge}
+      </div>
+      <div class="rc-body">${body}</div>`;
+
+    panel.appendChild(card);
+  });
+}
+
+// ── EXPORTAR CSV ─────────────────────────────
+function exportCSV() {
+  if (!ultimosResultados) return;
+  const hoy = document.getElementById('fechaHoy').textContent;
+  const BOM = '\uFEFF';
+  let csv = 'Expediente,Fecha Publicación,Actualizado Hoy,Descripción\n';
+
+  ultimosResultados.resultados.forEach(r => {
+    if (r.acuerdos?.length) {
+      r.acuerdos.forEach(a => {
+        const desc = (a.descripcion||'').replace(/"/g,'""');
+        csv += `"${r.expediente}","${a.fecha}","${r.tiene_actualizacion_hoy?'SÍ':'NO'}","${desc}"\n`;
+      });
+    } else {
+      csv += `"${r.expediente}","","NO","${r.error||'Sin acuerdos'}"\n`;
+    }
+  });
+
+  descargar(BOM + csv, `TFJA_${hoy.replace(/-/g,'')}.csv`, 'text/csv;charset=utf-8;');
+}
+
+// ── EXPORTAR HTML ────────────────────────────
+function exportHTML() {
+  if (!ultimosResultados) return;
+  const hoy = document.getElementById('fechaHoy').textContent;
+  const actualizados = ultimosResultados.resultados.filter(r => r.tiene_actualizacion_hoy);
+
+  let html = `<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8">
+<title>Reporte TFJA · ${hoy}</title>
+<style>
+  body{font-family:Georgia,serif;max-width:860px;margin:48px auto;color:#1a1a2e;padding:0 24px;background:#f5f0e8}
+  h1{font-size:2rem;color:#b8860b;border-bottom:3px double #b8860b;padding-bottom:12px;margin-bottom:8px}
+  .meta{color:#6b7280;font-size:.82rem;margin-bottom:28px}
+  .alerta{background:#d4edda;border:1px solid #86efac;border-radius:4px;padding:14px 18px;margin-bottom:24px;font-size:.9rem;color:#1a6b3c}
+  h2{font-size:1rem;margin:28px 0 10px;padding:8px 14px;border-left:3px solid #b8860b;background:#fff}
+  h2.ok{border-left-color:#1a6b3c;background:#f0fbf4}
+  table{width:100%;border-collapse:collapse;font-size:.82rem;background:#fff}
+  th{background:#1a1a2e;color:#f0d080;padding:8px 12px;text-align:left;font-size:.72rem;letter-spacing:.1em}
+  td{padding:8px 12px;border-bottom:1px solid #ede8df}
+  .fecha-hoy{color:#1a6b3c;font-weight:700;font-family:monospace}
+  .fecha-n{color:#6b7280;font-family:monospace}
+  .err{color:#8b1a1a}
+  footer{margin-top:48px;font-size:.72rem;color:#6b7280;text-align:center;border-top:1px solid #ddd;padding-top:16px}
+</style></head><body>
+<h1>Reporte · Boletín Jurisdiccional TFJA</h1>
+<div class="meta">Fecha de consulta: <strong>${hoy}</strong> &nbsp;·&nbsp; Total expedientes: ${ultimosResultados.total} &nbsp;·&nbsp; Con acuerdo hoy: ${actualizados.length}</div>`;
+
+  if (actualizados.length) {
+    html += `<div class="alerta">🔔 <strong>${actualizados.length} expediente(s) con acuerdo publicado hoy:</strong><br>${actualizados.map(r=>`&nbsp;&nbsp;• ${r.expediente}`).join('<br>')}</div>`;
+  }
+
+  ultimosResultados.resultados.forEach(r => {
+    const cls = r.tiene_actualizacion_hoy ? 'ok' : '';
+    const ico = r.tiene_actualizacion_hoy ? '🔔' : (r.error ? '⚠' : '—');
+    html += `<h2 class="${cls}">${ico} ${r.expediente}</h2>`;
+
+    if (r.error) {
+      html += `<p class="err">Error: ${r.error}</p>`;
+    } else if (!r.acuerdos?.length) {
+      html += `<p style="color:#6b7280;font-size:.82rem">Sin acuerdos publicados.</p>`;
+    } else {
+      html += `<table><thead><tr><th>Fecha</th><th>Descripción</th></tr></thead><tbody>`;
+      r.acuerdos.forEach(a => {
+        html += `<tr><td><span class="${a.es_hoy?'fecha-hoy':'fecha-n'}">${a.fecha}</span></td><td>${a.descripcion||'—'}</td></tr>`;
+      });
+      html += `</tbody></table>`;
+    }
+  });
+
+  html += `<footer>Generado por TFJA Monitor · ${new Date().toLocaleString('es-MX')}</footer></body></html>`;
+
+  descargar(html, `Reporte_TFJA_${hoy.replace(/-/g,'')}.html`, 'text/html;charset=utf-8;');
+}
+
+function descargar(contenido, nombre, tipo) {
+  const blob = new Blob([contenido], { type: tipo });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = nombre; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ── TOAST ─────────────────────────────────────
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+</script>
+
+</body>
+</html>
